@@ -3,820 +3,517 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ashlyzh — webdev & design</title>
-<meta name="description" content="Webdev, designer & streamer. Available for freelance projects.">
+<title>ash — webdev & designer</title>
+<meta name="description" content="webdev, designer & streamer from brazil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
-:root {
-  --bg: #090910;
-  --surface: #111118;
-  --surface2: #18181f;
-  --border: rgba(255,255,255,0.06);
-  --border-hover: rgba(255,255,255,0.14);
-  --text: #eeecea;
-  --muted: #6a6870;
-  --accent: #5ba3f5;
-  --accent-dim: rgba(91,163,245,0.1);
-}
-
-html, body {
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Syne', sans-serif;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 2.5rem 1rem 3rem;
-  cursor: none;
+:root{
+  --bg:#070709;
+  --text:#dedad4;
+  --muted:#4a4850;
+  --dim:#2a2830;
+  --border:rgba(255,255,255,0.07);
+  --accent:#5ba3f5;
+  --green:#5ecb72;
+  --red:#f05050;
+  --purple:#9b6dff;
 }
 
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background: radial-gradient(ellipse 70% 45% at 50% -5%, rgba(91,163,245,0.07) 0%, transparent 55%);
-  pointer-events: none; z-index: 0;
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Mono',monospace;
+  min-height:100vh;
+  cursor:none;
 }
 
-#cursor {
-  position: fixed; width: 9px; height: 9px;
-  background: var(--accent); border-radius: 50%;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%,-50%); mix-blend-mode: screen;
-}
-.trail-dot {
-  position: fixed; border-radius: 50%;
-  pointer-events: none; z-index: 9998;
-  transform: translate(-50%,-50%);
-  background: var(--accent); mix-blend-mode: screen;
+/* cursor */
+#cur{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.tr{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);background:var(--accent);mix-blend-mode:screen;}
+
+/* ── GRID ── */
+.page{
+  max-width:960px;
+  margin:0 auto;
+  padding:4rem 2rem 5rem;
 }
 
-/* ── main layout ── */
-.container {
-  position: relative; z-index: 1;
-  width: 100%; max-width: 420px;
-  display: flex; flex-direction: column; gap: 0;
+/* ── TOP BAR ── */
+.topbar{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:2rem;
+  border-bottom:1px solid var(--border);
+  padding-bottom:1.5rem;
+  margin-bottom:3rem;
+  flex-wrap:wrap;
+}
+.topbar-name{
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.topbar-name .tld{
+  font-size:0.45em;
+  color:var(--accent);
+  vertical-align:super;
+  margin-left:1px;
+  letter-spacing:0;
+}
+.topbar-links{
+  display:flex;
+  gap:1.5rem;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.topbar-link{
+  font-size:0.72rem;
+  color:var(--muted);
+  text-decoration:none;
+  letter-spacing:0.05em;
+  transition:color 0.15s;
+  cursor:none;
+}
+.topbar-link:hover{color:var(--text);}
+.topbar-link.hi{color:var(--text);}
+
+/* ── MAIN GRID ── */
+.main-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  margin-bottom:4rem;
 }
 
-/* ── header (always visible) ── */
-.header {
-  text-align: center;
-  padding-bottom: 1.4rem;
+/* ── LEFT COL ── */
+.left-col{}
+
+.tagline{
+  font-size:0.8rem;
+  color:var(--muted);
+  font-style:italic;
+  margin-bottom:2rem;
+  line-height:1.7;
 }
 
-.live-banner {
-  display: none; align-items: center; justify-content: center;
-  gap: 6px; margin: 0 auto 0.7rem;
-  padding: 3px 13px;
-  background: rgba(145,70,255,0.12);
-  border: 1px solid rgba(145,70,255,0.28);
-  border-radius: 999px;
-  font-family: 'Space Mono', monospace; font-size: 0.65rem;
-  letter-spacing: 0.08em; color: rgba(200,170,255,0.9);
-  width: fit-content; text-decoration: none;
+.about-block{
+  font-size:0.78rem;
+  line-height:1.9;
+  color:rgba(222,218,212,0.6);
+  margin-bottom:2rem;
 }
-.live-banner.visible { display: flex; }
+.about-block a{color:var(--accent);text-decoration:none;}
 
-.avatar-wrap {
-  width: 84px; height: 84px;
-  margin: 0 auto 1rem; position: relative;
+.avail{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:0.63rem;
+  letter-spacing:0.07em;
+  color:var(--green);
+  margin-bottom:2.5rem;
 }
-.avatar-wrap::before {
-  content: ''; position: absolute; inset: -3px; border-radius: 50%;
-  background: conic-gradient(var(--accent) 0deg, transparent 110deg, transparent 250deg, var(--accent) 360deg);
-  animation: spin 8s linear infinite;
-}
-.avatar-wrap.live::before {
-  background: conic-gradient(rgba(145,70,255,0.9) 0deg, transparent 110deg, transparent 250deg, rgba(145,70,255,0.9) 360deg);
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.avatar {
-  position: relative; width: 100%; height: 100%;
-  border-radius: 50%; background: var(--surface);
-  border: 3px solid var(--bg);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Mono', monospace; font-size: 20px; color: var(--accent);
-  overflow: hidden; z-index: 1;
-}
-.avatar video { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.avatar .initials { display: none; }
-
-.name {
-  font-size: 1.9rem; font-weight: 800;
-  letter-spacing: -0.03em; line-height: 1;
-  margin-bottom: 0.3rem;
-}
-.name span { color: var(--accent); }
-
-.handle {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.68rem; color: var(--muted); letter-spacing: 0.07em;
+.avail-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--green);
+  animation:blink 2s ease-in-out infinite;
 }
 
-.roles {
-  display: flex; gap: 6px; flex-wrap: wrap;
-  justify-content: center; margin-top: 0.8rem;
+.what-i-do{
+  margin-bottom:0;
 }
-.role {
-  font-family: 'Space Mono', monospace; font-size: 0.67rem;
-  letter-spacing: 0.04em; padding: 4px 12px;
-  border-radius: 999px; font-weight: 700;
+.section-label{
+  font-size:0.58rem;
+  letter-spacing:0.14em;
+  color:var(--muted);
+  margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:10px;
 }
-.role-primary {
-  background: var(--accent-dim);
-  border: 1px solid rgba(91,163,245,0.22);
-  color: rgba(91,163,245,0.9);
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.skills-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
 }
-.role-secondary {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--muted);
+.skill{
+  font-size:0.63rem;
+  letter-spacing:0.04em;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  border-radius:3px;
+  color:var(--muted);
+  background:rgba(255,255,255,0.02);
 }
 
-.available-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  margin-top: 0.65rem;
-  font-family: 'Space Mono', monospace; font-size: 0.63rem;
-  letter-spacing: 0.05em; color: rgba(110,210,130,0.85);
-  background: rgba(110,210,130,0.07);
-  border: 1px solid rgba(110,210,130,0.18);
-  padding: 3px 12px; border-radius: 999px;
+/* ── RIGHT COL ── */
+.right-col{
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
 }
-.available-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: #6ed282; animation: pulse-g 2s ease-in-out infinite;
-}
-@keyframes pulse-g { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
 
-/* twitch status */
-.twitch-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  margin-top: 0.7rem; padding: 4px 14px; border-radius: 999px;
-  font-family: 'Space Mono', monospace; font-size: 0.67rem;
-  letter-spacing: 0.05em; font-weight: 700;
-  background: var(--surface); border: 1px solid var(--border);
-  color: var(--muted); text-decoration: none; transition: opacity 0.2s;
+/* live status card */
+.status-card{
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
 }
-.twitch-pill:hover { opacity: 0.7; }
-.twitch-pill.live {
-  background: rgba(145,70,255,0.12); border-color: rgba(145,70,255,0.3);
-  color: rgba(200,170,255,0.92);
+.status-card-header{
+  padding:10px 14px;
+  background:rgba(255,255,255,0.02);
+  border-bottom:1px solid var(--border);
+  font-size:0.58rem;
+  letter-spacing:0.12em;
+  color:var(--muted);
 }
-.twitch-dot {
-  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--muted);
+.status-card-body{
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
-.twitch-pill.live .twitch-dot { background: #ff4444; animation: pulse-r 1.5s ease-in-out infinite; }
-@keyframes pulse-r { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,68,68,0.35);}50%{opacity:.8;box-shadow:0 0 0 4px rgba(255,68,68,0);} }
+.status-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.status-row .label{font-size:0.63rem;color:var(--muted);}
+.status-row .val{font-size:0.72rem;font-weight:700;text-align:right;}
+.live-indicator{
+  display:flex;align-items:center;gap:7px;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--muted);
+  flex-shrink:0;
+}
+.live-dot.on{background:var(--red);animation:blink 1.3s ease-in-out infinite;}
+.live-text{font-size:0.72rem;font-weight:700;}
+.live-link{text-decoration:none;color:inherit;}
 
-/* ── tab switcher ── */
-.tab-bar {
-  display: flex; position: relative;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; padding: 4px;
-  margin-bottom: 12px;
-}
-.tab-indicator {
-  position: absolute; top: 4px; bottom: 4px;
-  width: calc(50% - 4px);
-  background: var(--surface2); border: 1px solid var(--border-hover);
-  border-radius: 9px;
-  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-.tab-indicator.right { transform: translateX(calc(100% + 0px)); }
+.val-row .val{font-size:0.68rem;}
 
-.tab-btn {
-  flex: 1; padding: 9px 0;
-  background: transparent; border: none;
-  font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700;
-  color: var(--muted); cursor: none; position: relative; z-index: 1;
-  transition: color 0.2s; letter-spacing: 0.01em; border-radius: 8px;
+/* music card */
+.music-card{
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  cursor:none;
+  transition:border-color 0.2s;
 }
-.tab-btn.active { color: var(--text); }
+.music-card:hover{border-color:rgba(255,255,255,0.14);}
+.music-card-header{
+  padding:10px 14px;
+  background:rgba(255,255,255,0.02);
+  border-bottom:1px solid var(--border);
+  font-size:0.58rem;
+  letter-spacing:0.12em;
+  color:var(--muted);
+}
+.music-body{
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.mbar{display:flex;align-items:center;gap:2px;flex-shrink:0;}
+.mbar span{display:block;width:3px;border-radius:2px;background:#1DB954;animation:mb 1.2s ease-in-out infinite;}
+.mbar span:nth-child(1){height:10px;animation-delay:0s;}
+.mbar span:nth-child(2){height:16px;animation-delay:.2s;}
+.mbar span:nth-child(3){height:8px;animation-delay:.4s;}
+.mbar span:nth-child(4){height:14px;animation-delay:.1s;}
+@keyframes mb{0%,100%{transform:scaleY(0.35);}50%{transform:scaleY(1);}}
+.mbar.p span{animation:none;transform:scaleY(0.35);opacity:0.35;}
+.music-text{min-width:0;flex:1;}
+.music-title{font-size:0.75rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.music-artist{font-size:0.63rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
-/* ── sliding panels ── */
-.panels-viewport { overflow: hidden; width: 100%; }
-.panels-track {
-  display: flex; width: 200%;
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+/* discord card */
+.discord-card{
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:none;
+  transition:border-color 0.2s;
 }
-.panels-track.show-portfolio { transform: translateX(-50%); }
-.panel { width: 50%; display: flex; flex-direction: column; gap: 10px; }
+.discord-card:hover{border-color:rgba(255,255,255,0.14);}
+.discord-tag{font-size:0.75rem;font-weight:700;color:rgba(88,101,242,0.9);}
+.discord-hint{font-size:0.6rem;color:var(--muted);}
 
-/* ── about panel ── */
-.about-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 16px 18px;
-}
-.about-card p {
-  font-size: 0.85rem; color: rgba(238,236,234,0.6);
-  line-height: 1.7; font-family: 'Space Mono', monospace;
-}
-.about-card p span { color: var(--accent); font-weight: 700; }
+/* ── SETUP ── */
+.setup-section{margin-bottom:4rem;}
 
-/* status row */
-.status-row { display: flex; gap: 8px; }
-.status-pill {
-  flex: 1; display: flex; align-items: center; justify-content: center;
-  gap: 7px; padding: 10px 10px;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; font-family: 'Space Mono', monospace;
-  font-size: 0.66rem; color: var(--muted);
+.setup-toggle{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;
+  background:transparent;border:none;border-bottom:1px solid var(--border);
+  color:var(--text);font-family:'Space Mono',monospace;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.03em;
+  cursor:none;text-align:left;
 }
-.status-pill .pill-val {
-  font-weight: 700; font-family: 'Syne', sans-serif;
-  font-size: 0.77rem; color: var(--text);
-}
-#visitors-pill { cursor: none; transition: border-color 0.2s; }
-#visitors-pill:hover { border-color: var(--border-hover); }
+.setup-toggle .chev{color:var(--muted);font-size:0.55rem;transition:transform 0.2s;}
+.setup-toggle.open .chev{transform:rotate(180deg);}
 
-/* comments */
-.comments-panel {
-  display: none; flex-direction: column; gap: 10px;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; padding: 13px;
-  animation: fadeSlide 0.18s ease;
+.setup-drawer{
+  display:none;
+  margin-top:1.5rem;
 }
-.comments-panel.open { display: flex; }
-@keyframes fadeSlide {
-  from { opacity:0; transform:translateY(-5px); }
-  to   { opacity:1; transform:translateY(0); }
-}
-.comments-list {
-  display: flex; flex-direction: column; gap: 7px;
-  max-height: 160px; overflow-y: auto;
-}
-.comments-list::-webkit-scrollbar { width: 3px; }
-.comments-list::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 99px; }
-.comment-item {
-  padding: 8px 10px; background: rgba(255,255,255,0.025);
-  border-radius: 8px; border: 1px solid var(--border);
-}
-.comment-author { font-size: 0.7rem; font-weight: 700; color: var(--accent); font-family: 'Space Mono', monospace; }
-.comment-text { font-size: 0.79rem; color: rgba(238,236,234,0.68); line-height: 1.4; margin-top: 2px; }
-.comment-time { font-size: 0.58rem; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 3px; }
-.comments-empty { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--muted); text-align: center; padding: 6px 0; }
-.comment-form { display: flex; gap: 6px; flex-wrap: wrap; }
-.comment-input {
-  flex: 1; min-width: 80px;
-  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-  border-radius: 8px; padding: 8px 10px; color: var(--text);
-  font-family: 'Space Mono', monospace; font-size: 0.7rem;
-  outline: none; transition: border-color 0.2s; cursor: none;
-}
-.comment-input:focus { border-color: var(--accent); }
-.comment-input::placeholder { color: var(--muted); }
-.comment-submit {
-  background: var(--accent-dim); border: 1px solid rgba(91,163,245,0.2);
-  border-radius: 8px; padding: 8px 14px; color: var(--accent);
-  font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700;
-  cursor: none; transition: background 0.2s;
-}
-.comment-submit:hover { background: rgba(91,163,245,0.18); }
+.setup-drawer.open{display:block;}
 
-/* playing */
-/* specs */
-.playing-wrap {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; overflow: hidden;
+.setup-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
 }
-.playing-card {
-  display: flex; align-items: center; gap: 12px;
-  padding: 11px 15px; cursor: none;
+.setup-col-label{
+  font-size:0.55rem;letter-spacing:0.14em;color:var(--accent);
+  opacity:0.7;margin-bottom:0.75rem;
 }
-.specs-lip {
-  width: 100%; display: flex; align-items: center; justify-content: center;
-  gap: 6px; padding: 6px 15px;
-  background: rgba(255,255,255,0.025);
-  border: none; border-top: 1px solid var(--border);
-  color: var(--muted); font-family: 'Space Mono', monospace;
-  font-size: 0.63rem; letter-spacing: 0.06em; font-weight: 700;
-  cursor: none; transition: background 0.2s, color 0.2s;
+.spec-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:1rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.03);
+  font-size:0.68rem;
 }
-.specs-lip:hover { background: rgba(255,255,255,0.05); color: var(--text); }
-.specs-lip.open { color: var(--accent); }
+.spec-row:last-child{border-bottom:none;}
+.spec-k{color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.spec-v{color:rgba(222,218,212,0.8);font-weight:700;text-align:right;}
 
-.specs-drawer {
-  display: none; flex-direction: column;
-  border-top: 1px solid var(--border);
-  animation: fadeSlide 0.18s ease;
+/* ── FOOTER ── */
+.foot{
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
 }
-.specs-drawer.open { display: flex; }
+.foot-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.foot-link{font-size:0.62rem;color:var(--muted);text-decoration:none;letter-spacing:0.05em;transition:color 0.15s;cursor:none;}
+.foot-link:hover{color:var(--text);}
+.foot-copy{font-size:0.58rem;color:var(--muted);letter-spacing:0.06em;}
 
-.specs-section { padding: 12px 15px; }
-.specs-section-title {
-  font-family: 'Space Mono', monospace; font-size: 0.6rem;
-  letter-spacing: 0.1em; color: var(--accent);
-  margin-bottom: 8px; opacity: 0.8;
+/* toast */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#111;border:1px solid var(--border);
+  color:var(--text);font-family:'Space Mono',monospace;
+  font-size:0.65rem;padding:7px 16px;border-radius:3px;
+  opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:200;
 }
-.specs-grid { display: flex; flex-direction: column; gap: 5px; }
-.spec-row {
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: 10px;
-}
-.spec-label {
-  font-family: 'Space Mono', monospace; font-size: 0.65rem;
-  color: var(--muted); white-space: nowrap; flex-shrink: 0;
-}
-.spec-val {
-  font-size: 0.75rem; font-weight: 700;
-  color: rgba(238,236,234,0.8); text-align: right;
-}
-.specs-divider { height: 1px; background: var(--border); margin: 0 15px; }
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 
-.playing-icon { font-size: 1.2rem; flex-shrink: 0; width: 30px; text-align: center; }
-.playing-label { font-family: 'Space Mono', monospace; font-size: 0.59rem; color: var(--muted); letter-spacing: 0.06em; }
-.playing-game { font-size: 0.85rem; font-weight: 700; margin-top: 1px; }
+/* avatar */
+.avatar-wrap{width:52px;height:52px;position:relative;flex-shrink:0;}
+.avatar-wrap::before{content:'';position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--accent) 0deg,transparent 100deg,transparent 260deg,var(--accent) 360deg);animation:spin 10s linear infinite;}
+.avatar-wrap.live::before{background:conic-gradient(var(--purple) 0deg,transparent 100deg,transparent 260deg,var(--purple) 360deg);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.avatar-inner{position:relative;width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);background:#111;overflow:hidden;z-index:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--accent);}
+.avatar-inner video{width:100%;height:100%;object-fit:cover;border-radius:50%;}
 
-/* section label */
-.section-label {
-  font-family: 'Space Mono', monospace; font-size: 0.62rem;
-  letter-spacing: 0.1em; color: var(--muted);
-  display: flex; align-items: center; gap: 10px;
-}
-.section-label::after { content:''; flex:1; height:1px; background: var(--border); }
-
-/* links */
-.links { display: flex; flex-direction: column; gap: 8px; }
-.link {
-  display: flex; align-items: center; gap: 13px;
-  padding: 12px 15px; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 12px;
-  text-decoration: none; color: var(--text);
-  font-size: 0.85rem; font-weight: 700;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s;
-  position: relative; cursor: none;
-}
-.link::after {
-  content: '↗'; position: absolute; right: 15px;
-  font-size: 0.72rem; color: var(--muted);
-  transition: color 0.2s, transform 0.2s;
-  font-family: 'Space Mono', monospace;
-}
-.link.no-arrow::after { display: none; }
-.link:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.025); transform: translateY(-1px); }
-.link:hover::after { color: var(--accent); transform: translate(2px,-2px); }
-.link.live-link { border-color: rgba(145,70,255,0.26); background: rgba(145,70,255,0.06); }
-.link-icon { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.link-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-.link-title { font-size: 0.84rem; font-weight: 700; }
-.link-sub { font-size: 0.69rem; color: var(--muted); font-family: 'Space Mono', monospace; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.divider { height: 1px; background: var(--border); }
-
-.music-bar { display: flex; align-items: center; gap: 3px; }
-.music-bar span { display: block; width: 3px; border-radius: 2px; background: #1DB954; animation: bar 1.2s ease-in-out infinite; }
-.music-bar span:nth-child(1){height:10px;animation-delay:0s;}
-.music-bar span:nth-child(2){height:15px;animation-delay:.2s;}
-.music-bar span:nth-child(3){height:8px;animation-delay:.4s;}
-.music-bar span:nth-child(4){height:13px;animation-delay:.1s;}
-@keyframes bar{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
-.music-bar.paused span{animation:none;transform:scaleY(.4);opacity:.4;}
-
-/* ── portfolio panel ── */
-.portfolio-grid { display: flex; flex-direction: column; gap: 9px; }
-
-.project-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; overflow: hidden;
-  transition: border-color 0.2s, transform 0.15s;
-}
-.project-card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
-
-.mockup-wrap { height: 118px; overflow: hidden; position: relative; }
-.browser-bar {
-  height: 22px; display: flex; align-items: center;
-  padding: 0 9px; gap: 5px; position: relative; z-index: 2;
-}
-.browser-bar::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.4); backdrop-filter:blur(3px); }
-.bdot { width: 7px; height: 7px; border-radius: 50%; position: relative; z-index: 1; }
-.mockup-content { position: absolute; inset: 0; padding-top: 22px; }
-
-/* salon */
-.mockup-salon { background: linear-gradient(135deg, #2a1828 0%, #1a0f1a 100%); }
-.salon-hero { height:60px; background: linear-gradient(135deg,#3d1f3a,#2a1030); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-bottom:1px solid rgba(255,150,200,0.1); }
-.salon-logo { width:40px;height:5px;background:linear-gradient(90deg,#f4a0c8,#c96ba0);border-radius:3px; }
-.salon-sub { width:58px;height:3px;background:rgba(244,160,200,0.2);border-radius:2px; }
-.salon-cards { display:flex;gap:5px;padding:7px; }
-.salon-card { flex:1;height:18px;border-radius:4px;background:rgba(244,160,200,0.07);border:1px solid rgba(244,160,200,0.11); }
-
-/* detailing */
-.mockup-detail { background: linear-gradient(135deg,#0d1117,#161b22); }
-.detail-hero { height:60px;background:linear-gradient(135deg,#0d1117,#1a1f26);position:relative;overflow:hidden;display:flex;align-items:center;padding:0 10px;border-bottom:1px solid rgba(255,100,30,0.1); }
-.detail-hero::before { content:'';position:absolute;right:-10px;top:-20px;width:75px;height:75px;border-radius:50%;background:radial-gradient(circle,rgba(255,100,30,0.14) 0%,transparent 70%); }
-.detail-title { width:52px;height:5px;background:linear-gradient(90deg,#ff6420,#ff8c42);border-radius:3px; }
-.detail-sub { position:absolute;bottom:9px;left:10px;width:32px;height:3px;background:rgba(255,100,30,0.28);border-radius:2px; }
-.detail-cta { position:absolute;right:10px;bottom:9px;width:38px;height:14px;border-radius:4px;background:rgba(255,100,30,0.78); }
-.detail-services { display:flex;gap:5px;padding:7px; }
-.detail-srv { flex:1;height:16px;border-radius:4px;background:rgba(255,100,30,0.05);border:1px solid rgba(255,100,30,0.09); }
-
-/* law */
-.mockup-law { background: linear-gradient(135deg,#0d1220,#0a0f1a); }
-.law-nav { height:20px;background:rgba(10,15,26,0.9);display:flex;align-items:center;padding:0 9px;gap:8px;border-bottom:1px solid rgba(200,168,75,0.11); }
-.law-logo-bar { width:26px;height:4px;background:linear-gradient(90deg,#c8a84b,#a8883b);border-radius:2px; }
-.law-nav-links { display:flex;gap:5px;margin-left:auto; }
-.law-nav-link { width:16px;height:3px;background:rgba(200,168,75,0.18);border-radius:2px; }
-.law-hero { height:40px;background:linear-gradient(180deg,#111d35,#0d1525);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-bottom:1px solid rgba(200,168,75,0.07); }
-.law-title { width:76px;height:5px;background:linear-gradient(90deg,#c8a84b,#d4b860);border-radius:3px; }
-.law-sub { width:52px;height:3px;background:rgba(200,168,75,0.18);border-radius:2px; }
-.law-body { display:flex;gap:5px;padding:7px; }
-.law-col { flex:1;height:13px;border-radius:3px;background:rgba(200,168,75,0.03);border:1px solid rgba(200,168,75,0.07); }
-
-.project-info { padding: 11px 13px 13px; }
-.project-header { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px; }
-.project-name { font-size: 0.88rem; font-weight: 800; }
-.project-type { font-family:'Space Mono',monospace;font-size:0.59rem;letter-spacing:0.04em;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);white-space:nowrap; }
-.project-desc { font-size:0.77rem;color:rgba(238,236,234,0.48);line-height:1.5;margin-bottom:7px; }
-.project-tags { display:flex;gap:4px;flex-wrap:wrap; }
-.project-tag { font-family:'Space Mono',monospace;font-size:0.58rem;color:var(--muted);padding:2px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface2); }
+/* setup visible */
+.setup-drawer{display:block;}
+.setup-toggle.open .chev{transform:rotate(180deg);}
 
 /* rank colors */
-.rank-iron{color:#9e9e9e;}.rank-bronze{color:#cd7f32;}.rank-silver{color:#c0c0c0;}
-.rank-gold{color:#ffd700;}.rank-platinum{color:#00e5ff;}.rank-diamond{color:#b388ff;}
-.rank-ascendant{color:#69f0ae;}.rank-immortal{color:#ff5252;}.rank-radiant{color:#ffd740;}
+.ri{color:#9e9e9e;}.rb{color:#cd7f32;}.rs{color:#c0c0c0;}.rg{color:#ffd700;}
+.rp{color:#00e5ff;}.rd{color:#b388ff;}.ra{color:#69f0ae;}.rim{color:#f05050;}.rr{color:#ffd740;}
 
-/* ── footer ── */
-.footer {
-  text-align: center; margin-top: 1.5rem;
-  font-family: 'Space Mono', monospace; font-size: 0.6rem;
-  color: rgba(106,104,112,0.4); letter-spacing: 0.05em;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-}
-.footer img { opacity: 0.32; }
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
 
-.toast {
-  position: fixed; bottom: 1.5rem; left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--surface); border: 1px solid var(--border-hover);
-  color: var(--text); font-family: 'Space Mono', monospace;
-  font-size: 0.7rem; padding: 7px 16px; border-radius: 999px;
-  opacity: 0; transition: opacity 0.2s, transform 0.2s;
-  pointer-events: none; z-index: 200;
-}
-.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-
-/* ── mobile ── */
-@media (max-width: 480px) {
-  html, body { padding: 1.5rem 0.75rem 2.5rem; cursor: auto; }
-  #cursor, .trail-dot { display: none; }
-  .name { font-size: 1.6rem; }
-  .comment-input, .comment-submit { font-size: 16px; }
+/* ── MOBILE ── */
+@media(max-width:680px){
+  body{cursor:auto;}
+  #cur,.tr{display:none;}
+  .page{padding:2.5rem 1.25rem 4rem;}
+  .main-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .setup-grid{grid-template-columns:1fr;gap:1.5rem;}
+  .topbar{flex-direction:column;gap:1rem;}
+  .topbar-links{gap:1rem;}
+  .foot{flex-direction:column;gap:0.75rem;}
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .avatar-wrap::before,.available-dot,.twitch-dot,.music-bar span { animation:none; }
-  .link,.project-card,.panels-track { transition:none; }
+@media(prefers-reduced-motion:reduce){
+  .avail-dot,.live-dot,.mbar span{animation:none;}
+  *{transition:none!important;}
 }
 </style>
 </head>
 <body>
+<div id="cur"></div>
 
-<div id="cursor"></div>
+<div class="page">
 
-<main class="container" role="main">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="avatar-wrap" id="aw">
+        <div class="avatar-inner">
+          <video src="pfp.mp4" autoplay loop muted playsinline></video>
+          <span>az</span>
+        </div>
+      </div>
+      <div class="topbar-name">
+        ash<span class="tld">.dev.wales</span>
+      </div>
+    </div>
+    <nav class="topbar-links">
+      <a class="topbar-link hi" id="twitch-toplink" href="https://twitch.tv/dr1wn" target="_blank" rel="noopener">twitch</a>
+      <a class="topbar-link" href="https://x.com/_ashyzh" target="_blank" rel="noopener">twitter</a>
+      <span class="topbar-link" onclick="copyDiscord()" style="cursor:none;">discord</span>
+    </nav>
+  </header>
 
-  <!-- always-visible header -->
-  <header class="header">
+  <!-- MAIN GRID -->
+  <div class="main-grid">
 
-    <a class="live-banner" id="live-banner" href="https://twitch.tv/dr1wn" target="_blank" rel="noopener">
-      <span style="width:6px;height:6px;border-radius:50%;background:#ff4444;flex-shrink:0;animation:pulse-r 1.5s ease-in-out infinite;"></span>
-      <span id="live-text">LIVE NOW</span>
-    </a>
+    <!-- LEFT -->
+    <div class="left-col">
+      <p class="tagline">"i make things on the internet<br>& occasionally click heads."</p>
 
-    <div class="avatar-wrap" id="avatar-wrap">
-      <div class="avatar">
-        <video src="pfp.mp4" autoplay loop muted playsinline></video>
-        <span class="initials">az</span>
+      <div class="about-block" id="about-p"></div>
+
+      <div class="avail"><span class="avail-dot"></span>available for freelance</div>
+
+      <div class="what-i-do">
+        <p class="section-label">WHAT I DO</p>
+        <div class="skills-list">
+          <span class="skill">Frontend Dev</span>
+          <span class="skill">UI Design</span>
+          <span class="skill">Landing Pages</span>
+          <span class="skill">Small Business Sites</span>
+        </div>
       </div>
     </div>
 
-    <h1 class="name">ash<span>lyzh</span></h1>
-    <p class="handle">@_ashyzh · ashsayshii.dev.wales</p>
+    <!-- RIGHT -->
+    <div class="right-col">
 
-    <div class="roles">
-      <span class="role role-primary">Webdev</span>
-      <span class="role role-primary">Designer</span>
-      <span class="role role-secondary">Streamer</span>
-      <span class="role role-secondary">🇧🇷</span>
+      <!-- live status -->
+      <div class="status-card">
+        <div class="status-card-header">STATUS</div>
+        <div class="status-card-body">
+          <div class="status-row">
+            <span class="label">stream</span>
+            <a class="live-link" id="twitch-status-link" href="https://twitch.tv/dr1wn" target="_blank" rel="noopener">
+              <div class="live-indicator">
+                <span class="live-dot" id="live-dot"></span>
+                <span class="live-text" id="live-text">checking...</span>
+              </div>
+            </a>
+          </div>
+          <div class="status-row">
+            <span class="label">playing</span>
+            <span class="val" id="game-val">—</span>
+          </div>
+          <div class="status-row val-row">
+            <span class="label">valorant rank</span>
+            <span class="val" id="val-rank">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- music -->
+      <div class="music-card" onclick="openSpotify()">
+        <div class="music-card-header">LISTENING TO</div>
+        <div class="music-body">
+          <div class="mbar" id="mbar"><span></span><span></span><span></span><span></span></div>
+          <div class="music-text">
+            <div class="music-title" id="song-title">loading...</div>
+            <div class="music-artist" id="song-artist">spotify</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- discord -->
+      <div class="discord-card" onclick="copyDiscord()">
+        <div>
+          <div class="discord-tag">sently.</div>
+          <div class="discord-hint" style="margin-top:3px;">click to copy discord</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(88,101,242,0.7)"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </div>
+
     </div>
-
-    <div class="available-badge">
-      <span class="available-dot"></span>
-      Available For Freelance
-    </div>
-
-    <a class="twitch-pill" id="twitch-pill" href="https://twitch.tv/dr1wn" target="_blank" rel="noopener">
-      <span class="twitch-dot" id="twitch-dot"></span>
-      <span id="twitch-status-text">Checking...</span>
-    </a>
-
-  </header>
-
-  <!-- tab switcher -->
-  <div class="tab-bar" role="tablist">
-    <div class="tab-indicator" id="tab-indicator"></div>
-    <button class="tab-btn active" id="tab-about" onclick="switchTab('about')" role="tab">About</button>
-    <button class="tab-btn"        id="tab-portfolio" onclick="switchTab('portfolio')" role="tab">Portfolio</button>
   </div>
 
-  <!-- sliding content -->
-  <div class="panels-viewport">
-    <div class="panels-track" id="panels-track">
-
-      <!-- ABOUT panel -->
-      <div class="panel" id="panel-about">
-
-        <div class="about-card">
-          <!-- edit ABOUT_TEXT in the script config below -->
-          <p id="about-text"></p>
+  <!-- SETUP -->
+  <div class="setup-section">
+    <button class="setup-toggle open" id="setup-toggle" onclick="toggleSetup()">
+      <span>setup — 5700X3D · RTX 3060 · 32GB</span>
+      <span class="chev">▾</span>
+    </button>
+    <div class="setup-drawer open" id="setup-drawer">
+      <div class="setup-grid">
+        <div>
+          <p class="setup-col-label">PC</p>
+          <div class="spec-row"><span class="spec-k">cpu</span><span class="spec-v">Ryzen 7 5700X3D</span></div>
+          <div class="spec-row"><span class="spec-k">gpu</span><span class="spec-v">RTX 3060</span></div>
+          <div class="spec-row"><span class="spec-k">ram</span><span class="spec-v">32GB DDR4</span></div>
+          <div class="spec-row"><span class="spec-k">mobo</span><span class="spec-v">ASRock B550M Steel Legend</span></div>
+          <div class="spec-row"><span class="spec-k">storage</span><span class="spec-v">1.82TB</span></div>
+          <div class="spec-row"><span class="spec-k">os</span><span class="spec-v">Windows 11 Pro</span></div>
         </div>
-
-        <div class="status-row">
-          <div class="status-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,70,84,0.72)"><path d="M12.602.222a.504.504 0 0 0-.813.372L11.4 5.28a.504.504 0 0 1-.504.477H6.148a.504.504 0 0 0-.35.863l9.853 9.392a.504.504 0 0 0 .762-.094l4.2-6.804a.504.504 0 0 0-.308-.749L12.602.222zm-1.204 23.556a.504.504 0 0 0 .813-.372l.389-4.686a.504.504 0 0 1 .504-.477h4.748a.504.504 0 0 0 .35-.863L8.349 8.988a.504.504 0 0 0-.762.094l-4.2 6.804a.504.504 0 0 0 .308.749l7.703 7.143z"/></svg>
-            <span id="val-rank" class="pill-val">—</span>
-          </div>
-          <div class="status-pill" id="visitors-pill" onclick="toggleComments()">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(91,163,245,0.62)"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span class="pill-val">Comments <span id="comment-count"></span></span>
-            <span style="font-size:.52rem;color:var(--muted);margin-left:1px;" id="comments-chevron">▾</span>
-          </div>
+        <div>
+          <p class="setup-col-label">PERIPHERALS</p>
+          <div class="spec-row"><span class="spec-k">mouse</span><span class="spec-v">ATK A9 Ultimate+ / Pulsar X2A eS</span></div>
+          <div class="spec-row"><span class="spec-k">keyboard</span><span class="spec-v">Akko TAC75HE</span></div>
+          <div class="spec-row"><span class="spec-k">headphones</span><span class="spec-v">AKG K240 MK2</span></div>
+          <div class="spec-row"><span class="spec-k">mic</span><span class="spec-v">Fifine K688</span></div>
+          <div class="spec-row"><span class="spec-k">mousepad</span><span class="spec-v">ATK × Leviatan Custom Soft</span></div>
+          <div class="spec-row"><span class="spec-k">main</span><span class="spec-v">Aliexpress 240Hz IPS 24.5"</span></div>
+          <div class="spec-row"><span class="spec-k">secondary</span><span class="spec-v">LG Ultragear 180Hz IPS 24"</span></div>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="comments-panel" id="comments-panel">
-          <div class="comments-list" id="comments-list">
-            <p class="comments-empty" id="comments-empty">No comments yet. Be first 👀</p>
-          </div>
-          <div class="comment-form">
-            <input class="comment-input" id="comment-name" type="text" placeholder="name" maxlength="32" autocomplete="off">
-            <input class="comment-input" id="comment-msg"  type="text" placeholder="leave a message..." maxlength="140" autocomplete="off">
-            <button class="comment-submit" onclick="submitComment()">Post</button>
-          </div>
-        </div>
-
-        <div class="playing-wrap">
-          <div class="playing-card" onclick="toggleSpecs()">
-            <div class="playing-icon" id="game-icon">🎮</div>
-            <div style="flex:1;">
-              <div class="playing-label">CURRENTLY PLAYING</div>
-              <div class="playing-game" id="game-name">Valorant</div>
-            </div>
-          </div>
-          <button class="specs-lip" onclick="toggleSpecs()" id="specs-lip">
-            <span>My Specs</span>
-            <span id="specs-chevron" style="font-size:0.55rem;">▾</span>
-          </button>
-          <div class="specs-drawer" id="specs-drawer">
-            <div class="specs-section">
-              <p class="specs-section-title">PC</p>
-              <div class="specs-grid">
-                <div class="spec-row"><span class="spec-label">CPU</span><span class="spec-val">Ryzen 7 5700X3D</span></div>
-                <div class="spec-row"><span class="spec-label">GPU</span><span class="spec-val">RTX 3060</span></div>
-                <div class="spec-row"><span class="spec-label">RAM</span><span class="spec-val">32GB DDR4</span></div>
-                <div class="spec-row"><span class="spec-label">Mobo</span><span class="spec-val">ASRock B550M Steel Legend</span></div>
-                <div class="spec-row"><span class="spec-label">Storage</span><span class="spec-val">1.82TB</span></div>
-                <div class="spec-row"><span class="spec-label">OS</span><span class="spec-val">Windows 11 Pro</span></div>
-              </div>
-            </div>
-            <div class="specs-divider"></div>
-            <div class="specs-section">
-              <p class="specs-section-title">Peripherals</p>
-              <div class="specs-grid">
-                <div class="spec-row"><span class="spec-label">Headset</span><span class="spec-val">AKG K240 MK2 Studio</span></div>
-                <div class="spec-row"><span class="spec-label">Mouse</span><span class="spec-val">Pulsar X2A eS</span></div>
-                <div class="spec-row"><span class="spec-label">Keyboard</span><span class="spec-val">Akko TAC75HE</span></div>
-                <div class="spec-row"><span class="spec-label">Main Monitor</span><span class="spec-val">LG Ultragear 24" 180Hz</span></div>
-                <div class="spec-row"><span class="spec-label">2nd Monitor</span><span class="spec-val">Samsung 24" 75Hz</span></div>
-                <div class="spec-row"><span class="spec-label">Mousepad</span><span class="spec-val">Artisan FX Zero</span></div>
-                <div class="spec-row"><span class="spec-label">Mic</span><span class="spec-val">Aliexpress mic + arm</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="section-label">LINKS</p>
-
-        <nav class="links">
-
-          <a class="link" id="twitch-link" href="https://twitch.tv/dr1wn" target="_blank" rel="noopener">
-            <div class="link-icon" style="background:rgba(145,70,255,0.13);">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(145,70,255,0.88)"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
-            </div>
-            <div class="link-text">
-              <span class="link-title" id="twitch-label">Twitch</span>
-              <span class="link-sub">twitch.tv/dr1wn</span>
-            </div>
-          </a>
-
-          <a class="link" href="https://x.com/_ashyzh" target="_blank" rel="noopener">
-            <div class="link-icon" style="background:rgba(255,255,255,0.04);">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(238,236,234,0.62)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </div>
-            <div class="link-text">
-              <span class="link-title">Twitter / X</span>
-              <span class="link-sub">@_ashyzh</span>
-            </div>
-          </a>
-
-          <div class="divider"></div>
-
-          <div class="link no-arrow" onclick="copyDiscord()">
-            <div class="link-icon" style="background:rgba(88,101,242,0.13);">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(88,101,242,0.88)"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            </div>
-            <div class="link-text">
-              <span class="link-title">Discord</span>
-              <span class="link-sub">sently. — click to copy</span>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="link no-arrow" id="spotify-card" onclick="openSpotify()">
-            <div class="link-icon" style="background:rgba(29,185,84,0.09);">
-              <div class="music-bar" id="music-bars">
-                <span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-            <div class="link-text">
-              <span class="link-title" id="song-title">Loading...</span>
-              <span class="link-sub" id="song-artist">Spotify</span>
-            </div>
-          </div>
-
-        </nav>
-      </div><!-- /panel about -->
-
-      <!-- PORTFOLIO panel -->
-      <div class="panel" id="panel-portfolio" style="padding-left:12px;">
-
-        <div class="portfolio-grid">
-
-          <div class="project-card">
-            <div class="mockup-wrap">
-              <div class="browser-bar mockup-salon" style="background:rgba(30,10,28,0.92);">
-                <div class="bdot" style="background:#ff5f56;"></div>
-                <div class="bdot" style="background:#ffbd2e;"></div>
-                <div class="bdot" style="background:#27c93f;"></div>
-              </div>
-              <div class="mockup-content mockup-salon">
-                <div class="salon-hero"><div class="salon-logo"></div><div class="salon-sub"></div></div>
-                <div class="salon-cards"><div class="salon-card"></div><div class="salon-card"></div><div class="salon-card"></div></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-header">
-                <span class="project-name">Studio Belle</span>
-                <span class="project-type">Beauty Salon</span>
-              </div>
-              <p class="project-desc">Landing page with service menu, gallery and online booking.</p>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JS</span>
-                <span class="project-tag">Landing Page</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="mockup-wrap">
-              <div class="browser-bar" style="background:rgba(10,12,16,0.92);">
-                <div class="bdot" style="background:#ff5f56;"></div>
-                <div class="bdot" style="background:#ffbd2e;"></div>
-                <div class="bdot" style="background:#27c93f;"></div>
-              </div>
-              <div class="mockup-content mockup-detail">
-                <div class="detail-hero">
-                  <div><div class="detail-title"></div><div class="detail-sub"></div></div>
-                  <div class="detail-cta"></div>
-                </div>
-                <div class="detail-services"><div class="detail-srv"></div><div class="detail-srv"></div><div class="detail-srv"></div></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-header">
-                <span class="project-name">PrimeCoat</span>
-                <span class="project-type">Car Detailing</span>
-              </div>
-              <p class="project-desc">Service showcase and quote request page for a detailing & ceramic coating shop.</p>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JS</span>
-                <span class="project-tag">Landing Page</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="mockup-wrap">
-              <div class="browser-bar" style="background:rgba(8,11,18,0.92);">
-                <div class="bdot" style="background:#ff5f56;"></div>
-                <div class="bdot" style="background:#ffbd2e;"></div>
-                <div class="bdot" style="background:#27c93f;"></div>
-              </div>
-              <div class="mockup-content mockup-law">
-                <div class="law-nav"><div class="law-logo-bar"></div><div class="law-nav-links"><div class="law-nav-link"></div><div class="law-nav-link"></div><div class="law-nav-link"></div></div></div>
-                <div class="law-hero"><div class="law-title"></div><div class="law-sub"></div></div>
-                <div class="law-body"><div class="law-col"></div><div class="law-col"></div><div class="law-col"></div></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-header">
-                <span class="project-name">Raulindo Gomes</span>
-                <span class="project-type">Law Firm</span>
-              </div>
-              <p class="project-desc">Institutional site covering areas of expertise, team profiles and contact.</p>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JS</span>
-                <span class="project-tag">Institutional</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div><!-- /panel portfolio -->
-
-    </div><!-- /panels-track -->
-  </div><!-- /panels-viewport -->
-
-  <footer class="footer">
-    <img src="https://hits.sh/ashsayshii.dev.wales.svg?style=flat-square&color=5ba3f5&label=visitors&labelColor=111118" alt="visitors" height="16">
-    <p>ashsayshii.dev.wales</p>
+  <!-- FOOTER -->
+  <footer class="foot">
+    <nav class="foot-links">
+      <a class="foot-link" href="https://twitch.tv/dr1wn" target="_blank" rel="noopener">twitch.tv/dr1wn</a>
+      <a class="foot-link" href="https://x.com/_ashyzh" target="_blank" rel="noopener">@_ashyzh</a>
+      <span class="foot-link" onclick="copyDiscord()">sently.</span>
+    </nav>
+    <span class="foot-copy">ashsayshii.dev.wales</span>
   </footer>
 
-</main>
+</div>
 
-<div class="toast" id="toast">Copied sently. ✓</div>
+<div class="toast" id="toast">copied sently. ✓</div>
 
 <script>
   // ─── CONFIG ──────────────────────────────────────────────
-  const LASTFM_API_KEY  = '6e3b02b4cf0d93cf2b7904d06d432281';
-  const LASTFM_USERNAME = 'yz_o';
-  const VAL_NAME        = 'ash';
-  const VAL_TAG         = 'balls';
-  const VAL_REGION      = 'br';
-  const HENRIK_KEY      = 'HDEV-94d937fe-555f-4c26-b01e-2a5e08975785';
-  const JSONBIN_BIN_ID  = '69ee410436566621a8f39960';
-  const JSONBIN_API_KEY = '$2a$10$4axX2M.qFpEJd1Q9xsv3meb0aXHzahzd8CqOBpznpXKNsAqJDlThG';
-  const CURRENT_GAME      = 'Valorant';
-  const CURRENT_GAME_ICON = '🎮';
-
-  // edit this to change your about me blurb
-  const ABOUT_TEXT = `19 y/o from <span>Brazil</span>. I design and build websites for small businesses — clean, fast and actually good-looking. When I'm not working I'm grinding ranked on <span>Valorant</span> or streaming on <span>Twitch</span>. Hit me up if you need a site.`;
+  const LASTFM_KEY  = '6e3b02b4cf0d93cf2b7904d06d432281';
+  const LASTFM_USER = 'yz_o';
+  const VAL_NAME    = '7ouch';
+  const VAL_TAG     = 'balls';
+  const VAL_REGION  = 'br';
+  const HENRIK_KEY  = 'HDEV-94d937fe-555f-4c26-b01e-2a5e08975785';
+  const CURRENT_GAME = 'Valorant';
+  const ABOUT = `19 y/o from Brazil. I design and build websites — clean, fast, actually good-looking. Hit me up if you need a site, discord below.`;
   // ─────────────────────────────────────────────────────────
 
-  document.getElementById('game-name').textContent   = CURRENT_GAME;
-  document.getElementById('game-icon').textContent   = CURRENT_GAME_ICON;
-  document.getElementById('about-text').innerHTML    = ABOUT_TEXT;
+  document.getElementById('about-p').textContent = ABOUT;
+  document.getElementById('game-val').textContent = CURRENT_GAME;
 
-  // tab switching
-  let currentTab = 'about';
-  function switchTab(tab) {
-    currentTab = tab;
-    const track     = document.getElementById('panels-track');
-    const indicator = document.getElementById('tab-indicator');
-    const btnAbout  = document.getElementById('tab-about');
-    const btnPort   = document.getElementById('tab-portfolio');
-
-    if (tab === 'portfolio') {
-      track.classList.add('show-portfolio');
-      indicator.classList.add('right');
-      btnAbout.classList.remove('active');
-      btnPort.classList.add('active');
-    } else {
-      track.classList.remove('show-portfolio');
-      indicator.classList.remove('right');
-      btnAbout.classList.add('active');
-      btnPort.classList.remove('active');
-    }
-  }
-
-  // swipe support
-  let touchStartX = 0;
-  document.querySelector('.panels-viewport').addEventListener('touchstart', e => {
-    touchStartX = e.touches[0].clientX;
-  }, {passive: true});
-  document.querySelector('.panels-viewport').addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 50) switchTab(dx < 0 ? 'portfolio' : 'about');
-  }, {passive: true});
-
-  // cursor (desktop)
-  const isMobile = 'ontouchstart' in window || window.matchMedia('(max-width:480px)').matches;
-  if (!isMobile) {
-    const cur = document.getElementById('cursor');
-    const T = 12;
+  // cursor
+  if (!('ontouchstart' in window) && !matchMedia('(max-width:680px)').matches) {
+    const cur = document.getElementById('cur');
+    const T = 10;
     const trail = Array.from({length:T},(_,i)=>{
-      const d=document.createElement('div'); d.className='trail-dot';
-      d.style.cssText=`opacity:${(T-i)/T*0.45};width:${Math.max(2,6-i*0.38)}px;height:${Math.max(2,6-i*0.38)}px`;
-      document.body.appendChild(d); return{el:d,x:0,y:0};
+      const d=document.createElement('div');d.className='tr';
+      d.style.cssText=`opacity:${(T-i)/T*0.4};width:${Math.max(2,6-i*0.4)}px;height:${Math.max(2,6-i*0.4)}px`;
+      document.body.appendChild(d);return{el:d,x:0,y:0};
     });
     let mx=0,my=0;
     document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
@@ -824,35 +521,39 @@ body::before {
   }
 
   // twitch
-  function timeAgo(s){const d=new Date(s);if(isNaN(d))return null;const t=(Date.now()-d)/1000;if(t<3600)return`${Math.floor(t/60)}m ago`;if(t<86400)return`${Math.floor(t/3600)}h ago`;if(t<604800)return`${Math.floor(t/86400)}d ago`;return d.toLocaleDateString('en',{month:'short',day:'numeric'});}
+  function ago(s){const d=new Date(s);if(isNaN(d))return null;const t=(Date.now()-d)/1e3;if(t<3600)return`${Math.floor(t/60)}m ago`;if(t<86400)return`${Math.floor(t/3600)}h ago`;if(t<604800)return`${Math.floor(t/86400)}d ago`;return d.toLocaleDateString('en',{month:'short',day:'numeric'});}
 
-  async function checkTwitchLive(){
-    const pill=document.getElementById('twitch-pill');
-    const txt=document.getElementById('twitch-status-text');
+  async function checkTwitch(){
+    const dot=document.getElementById('live-dot');
+    const txt=document.getElementById('live-text');
+    const tl=document.getElementById('twitch-toplink');
     try{
       const raw=(await(await fetch('https://decapi.me/twitch/uptime/dr1wn')).text()).trim();
       const live=!raw.toLowerCase().includes('offline')&&!raw.toLowerCase().includes('error')&&raw.length>2;
       if(live){
-        document.getElementById('live-banner').classList.add('visible');
-        document.getElementById('live-text').textContent=`LIVE — ${raw}`;
-        document.getElementById('twitch-link').classList.add('live-link');
-        document.getElementById('twitch-label').innerHTML='<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff4444;margin-right:5px;animation:pulse-r 1.5s ease-in-out infinite;"></span>Live Now';
-        document.getElementById('avatar-wrap').classList.add('live');
-        pill.classList.add('live');txt.textContent='🔴 LIVE NOW';
+        dot.classList.add('on');
+        txt.textContent=`live — ${raw}`;
+        txt.style.color='var(--red)';
+        tl.textContent='🔴 live now';
+        document.getElementById('aw')?.classList.add('live');
       } else {
-        pill.classList.remove('live');
-        try{const vt=(await(await fetch('https://decapi.me/twitch/videos/dr1wn?limit=1&offset=0')).text()).trim();const parts=vt.split('|');const ago=parts.length>=3?timeAgo(parts[2].trim()):null;txt.textContent=ago?`Last live: ${ago}`:'Last live: recently';}
-        catch{txt.textContent='Last live: recently';}
+        dot.classList.remove('on');
+        try{
+          const vt=(await(await fetch('https://decapi.me/twitch/videos/dr1wn?limit=1&offset=0')).text()).trim();
+          const parts=vt.split('|');
+          const a=parts.length>=3?ago(parts[2].trim()):null;
+          txt.textContent=a?`last live: ${a}`:'last live: recently';
+        }catch{txt.textContent='last live: recently';}
       }
-    }catch{txt.textContent='Offline';}
+    }catch{txt.textContent='offline';}
   }
 
   // val rank
-  async function fetchValRank(){
+  async function fetchRank(){
     const el=document.getElementById('val-rank');
     try{
       let r=await fetch(`https://api.henrikdev.xyz/valorant/v3/mmr/${VAL_REGION}/pc/${encodeURIComponent(VAL_NAME)}/${encodeURIComponent(VAL_TAG)}`,{headers:{'Authorization':HENRIK_KEY}});
-      let d=await r.json(); let tier,rr;
+      let d=await r.json();let tier,rr;
       if(d.status===200&&d.data?.current){tier=d.data.current.tier?.name||'—';rr=d.data.current.rr??'';}
       else{
         r=await fetch(`https://api.henrikdev.xyz/valorant/v2/mmr/${VAL_REGION}/${encodeURIComponent(VAL_NAME)}/${encodeURIComponent(VAL_TAG)}`,{headers:{'Authorization':HENRIK_KEY}});
@@ -861,96 +562,49 @@ body::before {
         else{el.textContent='—';return;}
       }
       const t=(tier||'').toLowerCase();
-      const cls=t.includes('iron')?'rank-iron':t.includes('bronze')?'rank-bronze':t.includes('silver')?'rank-silver':t.includes('gold')?'rank-gold':t.includes('platinum')?'rank-platinum':t.includes('diamond')?'rank-diamond':t.includes('ascendant')?'rank-ascendant':t.includes('immortal')?'rank-immortal':t.includes('radiant')?'rank-radiant':'';
-      el.textContent=rr!==''?`${tier} · ${rr}RR`:tier;
-      el.className=`pill-val ${cls}`;
+      const c=t.includes('iron')?'ri':t.includes('bronze')?'rb':t.includes('silver')?'rs':t.includes('gold')?'rg':t.includes('platinum')?'rp':t.includes('diamond')?'rd':t.includes('ascendant')?'ra':t.includes('immortal')?'rim':t.includes('radiant')?'rr':'';
+      el.textContent=rr!==''?`${tier} ${rr}RR`:tier;
+      el.className=`val ${c}`;
     }catch{el.textContent='—';}
   }
 
-  // last.fm
-  let spotifyUrl='https://open.spotify.com';
-  async function fetchLastPlayed(){
+  // spotify
+  let spUrl='https://open.spotify.com';
+  async function fetchMusic(){
     try{
-      const d=await(await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USERNAME}&api_key=${LASTFM_API_KEY}&format=json&limit=1`)).json();
-      const tr=d.recenttracks.track[0]; const live=tr['@attr']?.nowplaying==='true';
-      spotifyUrl=tr.url;
+      const d=await(await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_KEY}&format=json&limit=1`)).json();
+      const tr=d.recenttracks.track[0];const playing=tr['@attr']?.nowplaying==='true';
+      spUrl=tr.url;
       document.getElementById('song-title').textContent=tr.name;
-      document.getElementById('song-artist').textContent=(live?'▶  ':'↺  ')+tr.artist['#text'];
-      document.getElementById('music-bars').classList.toggle('paused',!live);
-    }catch{document.getElementById('song-title').textContent='Music';document.getElementById('song-artist').textContent='Spotify';document.getElementById('music-bars').classList.add('paused');}
-  }
-  function openSpotify(){window.open(spotifyUrl,'_blank','noopener');}
-
-  function copyDiscord(){
-    const text='sently.';
-    function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
-    if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(text).then(showToast).catch(fallback);
-    } else { fallback(); }
-    function fallback(){
-      const el=document.createElement('textarea');
-      el.value=text;el.style.cssText='position:fixed;opacity:0;top:0;left:0;';
-      document.body.appendChild(el);el.focus();el.select();
-      try{document.execCommand('copy');showToast();}catch{}
-      document.body.removeChild(el);
+      document.getElementById('song-artist').textContent=(playing?'▶  ':'↺  ')+tr.artist['#text'];
+      document.getElementById('mbar').classList.toggle('p',!playing);
+    }catch{
+      document.getElementById('song-title').textContent='music';
+      document.getElementById('song-artist').textContent='spotify';
+      document.getElementById('mbar').classList.add('p');
     }
   }
+  function openSpotify(){window.open(spUrl,'_blank','noopener');}
 
-  function toggleSpecs(){
-    const drawer=document.getElementById('specs-drawer');
-    const lip=document.getElementById('specs-lip');
-    const chev=document.getElementById('specs-chevron');
-    const open=drawer.classList.toggle('open');
-    lip.classList.toggle('open',open);
-    chev.textContent=open?'▴':'▾';
+  // discord
+  function copyDiscord(){
+    const txt='sently.';
+    function t(){const el=document.getElementById('toast');el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2000);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(t).catch(fb);}else{fb();}
+    function fb(){const el=document.createElement('textarea');el.value=txt;el.style.cssText='position:fixed;opacity:0;';document.body.appendChild(el);el.focus();el.select();try{document.execCommand('copy');t();}catch{}document.body.removeChild(el);}
   }
 
-  // comments
-  let commentsOpen=false,commentsData=[];
-  function toggleComments(){
-    commentsOpen=!commentsOpen;
-    document.getElementById('comments-panel').classList.toggle('open',commentsOpen);
-    document.getElementById('comments-chevron').textContent=commentsOpen?'▴':'▾';
-    if(commentsOpen&&!commentsData.length)loadComments();
+  // setup
+  function toggleSetup(){
+    const dr=document.getElementById('setup-drawer');
+    const bt=document.getElementById('setup-toggle');
+    const open=dr.classList.toggle('open');
+    bt.classList.toggle('open',open);
+    bt.querySelector('.chev').style.transform=open?'rotate(180deg)':'rotate(0deg)';
   }
-  async function loadComments(){
-    try{
-      const d=await(await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`,{headers:{'X-Master-Key':JSONBIN_API_KEY}})).json();
-      commentsData=d.record.comments||[];renderComments();
-    }catch{document.getElementById('comments-empty').textContent='Could not load comments.';}
-  }
-  function renderComments(){
-    const list=document.getElementById('comments-list');
-    const empty=document.getElementById('comments-empty');
-    document.getElementById('comment-count').textContent=commentsData.length?`(${commentsData.length})`:'';
-    if(!commentsData.length){empty.style.display='block';return;}
-    empty.style.display='none';list.innerHTML='';
-    [...commentsData].reverse().forEach(c=>{
-      const el=document.createElement('div');el.className='comment-item';
-      el.innerHTML=`<div class="comment-author">${esc(c.name)}</div><div class="comment-text">${esc(c.msg)}</div><div class="comment-time">${c.time}</div>`;
-      list.appendChild(el);
-    });
-  }
-  async function submitComment(){
-    const name=document.getElementById('comment-name').value.trim();
-    const msg=document.getElementById('comment-msg').value.trim();
-    if(!name||!msg)return;
-    const btn=document.querySelector('.comment-submit');btn.textContent='...';btn.disabled=true;
-    try{
-      const latest=await(await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`,{headers:{'X-Master-Key':JSONBIN_API_KEY}})).json();
-      const arr=latest.record.comments||[];
-      arr.push({name,msg,time:new Date().toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})});
-      await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_API_KEY},body:JSON.stringify({comments:arr})});
-      commentsData=arr;renderComments();
-      document.getElementById('comment-name').value='';document.getElementById('comment-msg').value='';
-    }catch{}
-    btn.textContent='Post';btn.disabled=false;
-  }
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-  // init
-  checkTwitchLive();fetchValRank();fetchLastPlayed();
-  setInterval(fetchLastPlayed,60000);setInterval(checkTwitchLive,120000);
+  checkTwitch();fetchRank();fetchMusic();
+  setInterval(fetchMusic,60000);setInterval(checkTwitch,120000);
 </script>
 </body>
 </html>
