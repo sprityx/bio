@@ -153,6 +153,18 @@ body{
   background:rgba(255,255,255,0.02);
 }
 
+/* studying + projects */
+.block{margin-top:2.5rem;}
+.study-line{font-size:0.72rem;line-height:1.8;color:rgba(222,218,212,0.6);}
+.study-line b{color:var(--text);}
+.proj{display:block;border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:inherit;transition:border-color .2s;cursor:none;}
+a.proj:hover{border-color:rgba(255,255,255,0.18);}
+.proj-top{display:flex;justify-content:space-between;gap:10px;font-size:0.75rem;font-weight:700;}
+.proj-top span{color:var(--accent);font-weight:400;}
+.proj-desc{font-size:0.63rem;color:var(--muted);margin-top:3px;line-height:1.6;}
+.proj-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.proj-tags i{font-style:normal;font-size:0.55rem;letter-spacing:.04em;padding:2px 7px;border:1px solid var(--border);border-radius:3px;color:var(--muted);}
+
 /* ── RIGHT COL ── */
 .right-col{
   display:flex;
@@ -393,6 +405,25 @@ body{
           <span class="skill">Small Business Sites</span>
         </div>
       </div>
+
+      <div class="block">
+        <p class="section-label">STUDYING</p>
+        <p class="study-line"><b>Análise e Desenvolvimento de Sistemas</b> (ADS) — learning to build things properly: code, web, networks.</p>
+      </div>
+
+      <div class="block">
+        <p class="section-label">PROJECTS</p>
+        <a class="proj" href="https://hawaiicity.dev.wales" target="_blank" rel="noopener">
+          <div class="proj-top">Hawaii City <span>↗</span></div>
+          <div class="proj-desc">Link page + members' guide for a Roblox roleplay community (Berry Avenue). Christmas theme included.</div>
+          <div class="proj-tags"><i>html</i><i>css</i><i>github pages</i><i>pt-br</i></div>
+        </a>
+        <a class="proj" href="https://github.com/sprityx/bio" target="_blank" rel="noopener">
+          <div class="proj-top">this site <span>↗</span></div>
+          <div class="proj-desc">Live Twitch status, Last.fm now playing and Valorant rank, all client-side.</div>
+          <div class="proj-tags"><i>vanilla js</i><i>apis</i><i>github pages</i></div>
+        </a>
+      </div>
     </div>
 
     <!-- RIGHT -->
@@ -467,10 +498,10 @@ body{
           <p class="setup-col-label">PERIPHERALS</p>
           <div class="spec-row"><span class="spec-k">mouse</span><span class="spec-v">ATK A9 Ultimate+ / Pulsar X2A eS</span></div>
           <div class="spec-row"><span class="spec-k">keyboard</span><span class="spec-v">Akko TAC75HE</span></div>
-          <div class="spec-row"><span class="spec-k">headphones</span><span class="spec-v">AKG K240 MK2</span></div>
+          <div class="spec-row"><span class="spec-k">headset</span><span class="spec-v">HyperX Cloud III S Wireless</span></div>
           <div class="spec-row"><span class="spec-k">mic</span><span class="spec-v">Fifine K688</span></div>
           <div class="spec-row"><span class="spec-k">mousepad</span><span class="spec-v">ATK × Leviatan Custom Soft</span></div>
-          <div class="spec-row"><span class="spec-k">main</span><span class="spec-v">Aliexpress 240Hz IPS 24.5"</span></div>
+          <div class="spec-row"><span class="spec-k">main</span><span class="spec-v">Pichau Quantum 27" 360Hz MiniLED</span></div>
           <div class="spec-row"><span class="spec-k">secondary</span><span class="spec-v">LG Ultragear 180Hz IPS 24"</span></div>
         </div>
       </div>
@@ -500,7 +531,7 @@ body{
   const VAL_REGION  = 'br';
   const HENRIK_KEY  = 'HDEV-94d937fe-555f-4c26-b01e-2a5e08975785';
   const CURRENT_GAME = 'Valorant';
-  const ABOUT = `19 y/o from Brazil. I design and build websites — clean, fast, actually good-looking. Hit me up if you need a site, discord below.`;
+  const ABOUT = `20 y/o from Brazil, studying systems analysis & development (ADS). I design and build websites — clean, fast, actually good-looking. Hit me up if you need a site, discord below.`;
   // ─────────────────────────────────────────────────────────
 
   document.getElementById('about-p').textContent = ABOUT;
